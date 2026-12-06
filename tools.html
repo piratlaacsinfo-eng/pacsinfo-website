@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income Tax, GST & Finance Calculators FY 2025-26 — P A C S</title>
+<meta name="description" content="Free income tax calculator (old vs new regime FY 2025-26), GST calculator, working capital and drawing power, break-even, Altman Z-score and Benford's law test.">
+<link rel="canonical" href="https://www.pacsinfo.com/tools.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tl{scroll-margin-top:90px;padding:44px;background:var(--paper);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;gap:22px}
+.tl h2{font-size:clamp(32px,4vw,44px)}
+.tl .sub{color:var(--body);font-size:16px;max-width:680px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.fields label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600}
+.fields input,.fields select,.tl textarea{min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;font:16px var(--sans);background:var(--ivory);color:var(--ink)}
+.tl textarea{padding:14px;min-height:150px;font-family:var(--mono);font-size:14px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.out div{background:var(--ivory);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.out small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.out b{font-size:22px;font-weight:600}
+.out .win{background:#F1F7F3}
+.verdict{padding:14px 18px;border-radius:12px;font-weight:600}
+.v-safe{background:#EAF4EE;color:#245A3C}.v-grey{background:#FBF3E4;color:#7A5410}.v-risk{background:#FDECEA;color:#9E2A1B}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:24px 1fr 150px;gap:12px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:22px;background:var(--stone);border-radius:6px;overflow:hidden}
+.bar .ac{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px}
+.bar .ex{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+.bar span:last-child{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 40px}
+.toc a{padding:10px 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line2);text-decoration:none;font-size:14px;font-weight:500}
+@media (max-width:640px){.tl{padding:24px}.bar{grid-template-columns:20px 1fr 110px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free finance calculators — P A C S","url":"https://www.pacsinfo.com/tools.html","hasPart":[{"@type":"WebApplication","name":"Income Tax Calculator FY 2025-26","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebApplication","name":"GST Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebApplication","name":"Benford's Law Analysis","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tk" viewBox="215 68 460 300"><path d="M226 196 L652 76 Q668 74 660 88 L330 236 L357 340 Q360 362 350 354 L230 210 Q218 202 226 196 Z"></path></symbol></svg>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="P A C S — home"><img src="images/logo.png" alt="P A C S" width="132" height="26"><span>ASSURANCE · CONSULTANCY · ADVISORY</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#vcfo">Virtual CFO</a><a href="index.html#experience">Experience</a><a href="tools.html">Tools</a><a href="index.html#contact">Contact</a>
+<a class="btn btn-dark" href="index.html#contact">Book an assignment</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="section" style="padding-top:80px">
+<div class="wrap" data-reveal>
+<p class="eyebrow rise"><svg class="etk" width="24" height="16" viewBox="215 68 460 300" aria-hidden="true"><path d="M352 352 L246 206 L656 82" fill="none" stroke="#E0392A" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"></path></svg> Free tools</p>
+<h1 class="reveal" style="margin-top:18px">Quick answers, <em>free to use</em><span class="dot">.</span></h1>
+<p class="lead rise" style="margin-top:20px">Six calculators and analytical tests used on real assignments. Results are estimates for guidance — book an assignment for advice on your own figures.</p>
+<nav class="toc rise" aria-label="Tools on this page"><a href="#income-tax">Income tax</a><a href="#gst">GST</a><a href="#working-capital">Working capital</a><a href="#break-even">Break-even</a><a href="#altman">Altman Z-score</a><a href="#benford">Benford's law</a></nav>
+</div>
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+
+<section class="tl" id="income-tax" data-trail="INCOME TAX" aria-labelledby="h-it">
+<p class="eyebrow">Tool 01</p>
+<h2 id="h-it">Income Tax Calculator — FY 2025-26<span class="dot">.</span></h2>
+<p class="sub">Compare tax under the new and old regimes for individuals (AY 2026-27). Enter annual figures in rupees.</p>
+<div class="fields">
+<label>Gross annual income (₹)<input type="number" id="it-inc" min="0" step="1000" value="1500000"></label>
+<label>Income type<select id="it-sal"><option value="1">Salary / pension</option><option value="0">Business / other</option></select></label>
+<label>Age<select id="it-age"><option value="0">Below 60</option><option value="1">60 to 79</option><option value="2">80 and above</option></select></label>
+<label>Old-regime deductions (₹)<input type="number" id="it-ded" min="0" step="1000" value="150000"><span class="fine">80C, 80D, HRA, home-loan interest etc.</span></label>
+</div>
+<div class="out" id="it-out"></div>
+<p class="fine">New regime: slabs of 5%–30% above ₹4 lakh, ₹75,000 standard deduction for salaried, section 87A rebate up to ₹12 lakh taxable income with marginal relief. Old regime: ₹50,000 standard deduction, rebate up to ₹5 lakh. Includes 4% cess and surcharge; marginal relief on surcharge is not applied.</p>
+</section>
+
+<section class="tl" id="gst" data-trail="GST" aria-labelledby="h-gst">
+<p class="eyebrow">Tool 02</p>
+<h2 id="h-gst">GST Calculator<span class="dot">.</span></h2>
+<p class="sub">Add GST to a price, or take it out of a GST-inclusive amount, with the CGST/SGST or IGST split.</p>
+<div class="fields">
+<label>Amount (₹)<input type="number" id="g-amt" min="0" step="1" value="10000"></label>
+<label>GST rate<select id="g-rate"><option value="0.25">0.25%</option><option value="3">3%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option><option value="12">12% (older rate)</option><option value="28">28% (older rate)</option></select></label>
+<label>Amount is<select id="g-mode"><option value="ex">Exclusive of GST (add GST)</option><option value="in">Inclusive of GST (remove GST)</option></select></label>
+<label>Supply<select id="g-sup"><option value="intra">Within the state (CGST + SGST)</option><option value="inter">Between states (IGST)</option></select></label>
+</div>
+<div class="out" id="g-out"></div>
+<p class="fine">Rates shown reflect the GST rate structure in force from 22 September 2025; check the rate notified for your goods or service.</p>
+</section>
+
+<section class="tl" id="working-capital" data-trail="WORKING CAPITAL" aria-labelledby="h-wc">
+<p class="eyebrow">Tool 03</p>
+<h2 id="h-wc">Working Capital &amp; Drawing Power<span class="dot">.</span></h2>
+<p class="sub">Work out your operating cycle and the drawing power a bank is likely to allow against stock and receivables.</p>
+<div class="fields">
+<label>Annual sales (₹)<input type="number" id="w-sales" min="0" value="50000000"></label>
+<label>Annual cost of goods sold (₹)<input type="number" id="w-cogs" min="0" value="38000000"></label>
+<label>Inventory (₹)<input type="number" id="w-inv" min="0" value="6000000"></label>
+<label>Trade receivables (₹)<input type="number" id="w-rec" min="0" value="8000000"></label>
+<label>…of which older than 90 days (₹)<input type="number" id="w-old" min="0" value="1000000"></label>
+<label>Trade creditors (₹)<input type="number" id="w-cr" min="0" value="4000000"></label>
+<label>Bank margin on stock (%)<input type="number" id="w-ms" min="0" max="100" value="25"></label>
+<label>Bank margin on receivables (%)<input type="number" id="w-mr" min="0" max="100" value="40"></label>
+</div>
+<div class="out" id="w-out"></div>
+<p class="fine">Drawing power = (inventory − creditors) × (1 − stock margin) + receivables up to 90 days × (1 − receivables margin). Your sanction letter's terms prevail.</p>
+</section>
+
+<section class="tl" id="break-even" data-trail="BREAK-EVEN" aria-labelledby="h-be">
+<p class="eyebrow">Tool 04</p>
+<h2 id="h-be">Break-Even Calculator<span class="dot">.</span></h2>
+<p class="sub">How many units — and how much revenue — you need to cover fixed costs.</p>
+<div class="fields">
+<label>Fixed costs per period (₹)<input type="number" id="b-fc" min="0" value="500000"></label>
+<label>Selling price per unit (₹)<input type="number" id="b-p" min="0" value="250"></label>
+<label>Variable cost per unit (₹)<input type="number" id="b-v" min="0" value="150"></label>
+<label>Target profit (₹, optional)<input type="number" id="b-t" min="0" value="0"></label>
+</div>
+<div class="out" id="b-out"></div>
+</section>
+
+<section class="tl" id="altman" data-trail="ALTMAN Z" aria-labelledby="h-az">
+<p class="eyebrow">Tool 05</p>
+<h2 id="h-az">Altman Z-Score<span class="dot">.</span></h2>
+<p class="sub">An early-warning score for financial distress, from five balance-sheet and P&amp;L figures.</p>
+<div class="fields">
+<label>Model<select id="a-m"><option value="o">Listed manufacturing (Z)</option><option value="p">Private manufacturing (Z′)</option><option value="n">Non-manufacturing / services (Z″)</option></select></label>
+<label>Working capital (₹)<input type="number" id="a-wc" value="12000000"></label>
+<label>Retained earnings (₹)<input type="number" id="a-re" value="18000000"></label>
+<label>EBIT (₹)<input type="number" id="a-eb" value="9000000"></label>
+<label>Equity — market value (Z) or book value (Z′, Z″) (₹)<input type="number" id="a-eq" value="30000000"></label>
+<label>Sales (₹)<input type="number" id="a-s" value="80000000"></label>
+<label>Total assets (₹)<input type="number" id="a-ta" value="60000000"></label>
+<label>Total liabilities (₹)<input type="number" id="a-tl" value="28000000"></label>
+</div>
+<div class="out" id="a-out"></div>
+<div id="a-v" class="verdict"></div>
+</section>
+
+<section class="tl" id="benford" data-trail="BENFORD" aria-labelledby="h-bf">
+<p class="eyebrow">Tool 06</p>
+<h2 id="h-bf">Benford's Law Analysis<span class="dot">.</span></h2>
+<p class="sub">Paste a column of amounts (one per line, or separated by commas). We compare the first digits with Benford's expected pattern — a common first test for manipulated or invented figures.</p>
+<label class="fine" for="bf-in" style="font-weight:600;color:var(--ink)">Amounts</label>
+<textarea id="bf-in" spellcheck="false">48213
+1520
+1975.5
+23040
+310
+1288
+96500
+1460
+2715
+11870
+18200
+3390
+152
+1734
+2650
+47990
+1120
+6005
+13300
+8475</textarea>
+<div class="out" id="bf-out"></div>
+<div class="bars" id="bf-bars" aria-label="First digit distribution: black bars are your data, red marks are Benford's expected share"></div>
+<div id="bf-v" class="verdict"></div>
+<p class="fine">Black bar = your data; red mark = Benford's expected share. Conformity uses the mean absolute deviation (MAD) thresholds published by Mark Nigrini. Use at least 300 values for a reliable result; a deviation is a prompt to look closer, not proof of fraud.</p>
+</section>
+
+<section class="tl" style="background:var(--ink);color:var(--ivory);border-color:var(--ink)">
+<h2 style="color:var(--ivory)">Need these numbers checked properly<span class="dot">?</span></h2>
+<p class="sub" style="color:#C9C3BA">Tax planning, a drawing-power review or a full forensic test on your ledgers — we'll take it from here.</p>
+<a class="btn btn-light" href="index.html#contact" style="align-self:flex-start">Book an assignment</a>
+</section>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="ft-top">
+<div><img src="images/logo-light.png" alt="P A C S" width="172" height="34"><p>Every number, accounted for. Assurance, accounting and advisory — A to Z, under one roof. Hyderabad · serving clients across India.</p></div>
+<nav class="ft-nav" aria-label="Footer"><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#vcfo">Virtual CFO</a><a href="index.html#experience">Experience</a><a href="tools.html">Tools</a><a href="index.html#contact">Book an assignment</a></nav>
+</div>
+<p class="disc">P A C S is a sole proprietorship providing finance, accounting and advisory services, established in 2023. It is not a firm of Chartered Accountants or Company Secretaries. Statutory audits, tax audits, certifications, secretarial audits and statutory valuation reports are signed only by independent practising professionals (Chartered Accountants, Company Secretaries and IBBI Registered Valuers) engaged with the client's consent.</p>
+<div class="ft-bot"><span>© <span id="yr">2026</span> P A C S. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></span></div>
+</div>
+</footer>
+<a class="wa" href="https://wa.me/919441925443?text=Hello%20P%20A%20C%20S%2C%20I%20would%20like%20to%20book%20an%20assignment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>WhatsApp</a>
+<script src="script.js"></script>
+<script>
+(function(){
+var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+var v=function(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;};
+var cell=function(l,val,win){return '<div'+(win?' class="win"':'')+'><small>'+l+'</small><b>'+val+'</b></div>';};
+function slab(t,s){var tax=0,prev=0;for(var i=0;i<s.length;i++){var up=s[i][0],r=s[i][1];if(t>prev){tax+=(Math.min(t,up)-prev)*r;}prev=up;}return tax;}
+function sur(t,base,newr){var r=0;if(t>50000000&&!newr)r=.37;else if(t>20000000)r=.25;else if(t>10000000)r=.15;else if(t>5000000)r=.10;return base*r;}
+function it(){var inc=v('it-inc'),sal=document.getElementById('it-sal').value==='1',age=+document.getElementById('it-age').value,ded=v('it-ded');
+var tN=Math.max(0,inc-(sal?75000:0));var N=slab(tN,[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]]);
+if(tN<=1200000)N=0;else N=Math.min(N,tN-1200000);N=N+sur(tN,N,true);N*=1.04;
+var ex=age===2?500000:age===1?300000:250000;var tO=Math.max(0,inc-(sal?50000:0)-ded);var O=slab(tO,[[ex,0],[500000,.05],[1000000,.20],[Infinity,.30]]);
+if(tO<=500000)O=Math.max(0,O-12500);O=O+sur(tO,O,false);O*=1.04;
+var best=N<=O?'New regime':'Old regime';
+document.getElementById('it-out').innerHTML=cell('TAXABLE — NEW',inr(tN))+cell('TAX — NEW REGIME',inr(N),N<=O)+cell('TAXABLE — OLD',inr(tO))+cell('TAX — OLD REGIME',inr(O),O<N)+cell('BETTER OPTION',best+' saves '+inr(Math.abs(O-N)),true);}
+function gst(){var a=v('g-amt'),r=+document.getElementById('g-rate').value,inc=document.getElementById('g-mode').value==='in',intra=document.getElementById('g-sup').value==='intra';
+var base=inc?a*100/(100+r):a,g=base*r/100,tot=base+g;var o=cell('TAXABLE VALUE',inr(base))+cell('TOTAL GST ('+r+'%)',inr(g));
+o+=intra?cell('CGST ('+(r/2)+'%)',inr(g/2))+cell('SGST ('+(r/2)+'%)',inr(g/2)):cell('IGST ('+r+'%)',inr(g));o+=cell('TOTAL INVOICE VALUE',inr(tot),true);document.getElementById('g-out').innerHTML=o;}
+function wc(){var s=v('w-sales'),c=v('w-cogs'),i=v('w-inv'),r=v('w-rec'),od=v('w-old'),cr=v('w-cr'),ms=v('w-ms')/100,mr=v('w-mr')/100;
+var id=c?i/c*365:0,rd=s?r/s*365:0,pd=c?cr/c*365:0,cyc=id+rd-pd;var dp=Math.max(0,(i-cr)*(1-ms))+Math.max(0,r-od)*(1-mr);
+document.getElementById('w-out').innerHTML=cell('NET WORKING CAPITAL',inr(i+r-cr))+cell('INVENTORY DAYS',id.toFixed(0))+cell('RECEIVABLE DAYS',rd.toFixed(0))+cell('PAYABLE DAYS',pd.toFixed(0))+cell('OPERATING CYCLE',cyc.toFixed(0)+' days')+cell('DRAWING POWER',inr(dp),true);}
+function be(){var f=v('b-fc'),p=v('b-p'),vc=v('b-v'),t=v('b-t'),cm=p-vc;var o;
+if(cm<=0){o=cell('RESULT','Price must exceed variable cost');}else{var u=(f+t)/cm;o=cell('CONTRIBUTION / UNIT',inr(cm))+cell('CONTRIBUTION MARGIN',(cm/p*100).toFixed(1)+'%')+cell(t?'UNITS FOR TARGET':'BREAK-EVEN UNITS',Math.ceil(u).toLocaleString('en-IN'),true)+cell(t?'REVENUE FOR TARGET':'BREAK-EVEN REVENUE',inr(Math.ceil(u)*p),true);}
+document.getElementById('b-out').innerHTML=o;}
+function az(){var m=document.getElementById('a-m').value,ta=v('a-ta'),tl=v('a-tl');var el=document.getElementById('a-v');
+if(!ta||!tl){document.getElementById('a-out').innerHTML=cell('RESULT','Enter total assets and liabilities');el.textContent='';el.className='verdict';return;}
+var x1=v('a-wc')/ta,x2=v('a-re')/ta,x3=v('a-eb')/ta,x4=v('a-eq')/tl,x5=v('a-s')/ta,z,hi,lo;
+if(m==='o'){z=1.2*x1+1.4*x2+3.3*x3+0.6*x4+1.0*x5;hi=2.99;lo=1.81;}else if(m==='p'){z=0.717*x1+0.847*x2+3.107*x3+0.420*x4+0.998*x5;hi=2.9;lo=1.23;}else{z=6.56*x1+3.26*x2+6.72*x3+1.05*x4;hi=2.6;lo=1.1;}
+document.getElementById('a-out').innerHTML=cell('WC / TA',x1.toFixed(3))+cell('RE / TA',x2.toFixed(3))+cell('EBIT / TA',x3.toFixed(3))+cell('EQUITY / TL',x4.toFixed(3))+(m!=='n'?cell('SALES / TA',x5.toFixed(3)):'')+cell('Z-SCORE',z.toFixed(2),true);
+if(z>hi){el.className='verdict v-safe';el.textContent='Safe zone (above '+hi+'): low near-term distress risk.';}else if(z>=lo){el.className='verdict v-grey';el.textContent='Grey zone ('+lo+'–'+hi+'): watch liquidity and leverage closely.';}else{el.className='verdict v-risk';el.textContent='Distress zone (below '+lo+'): elevated risk — a detailed review is recommended.';}}
+function bf(){var raw=document.getElementById('bf-in').value.split(/[\s,;]+/),c=[0,0,0,0,0,0,0,0,0,0],n=0;
+raw.forEach(function(t){var x=Math.abs(parseFloat(t.replace(/[^0-9.\-]/g,'')));if(!x||isNaN(x))return;var d=+String(x).replace(/^[0.]+/,'').charAt(0);if(d>=1&&d<=9){c[d]++;n++;}});
+var bars='',mad=0;for(var d=1;d<=9;d++){var e=Math.log10(1+1/d),a=n?c[d]/n:0;mad+=Math.abs(a-e);bars+='<div class="bar"><span>'+d+'</span><div class="tr"><div class="ac" style="width:'+(a*100/0.4)+'%"></div><div class="ex" style="left:'+(e*100/0.4)+'%"></div></div><span>'+(a*100).toFixed(1)+'% vs '+(e*100).toFixed(1)+'%</span></div>';}
+mad=mad/9;document.getElementById('bf-bars').innerHTML=bars;document.getElementById('bf-out').innerHTML=cell('VALUES TESTED',n)+cell('MAD',n?mad.toFixed(4):'—',true);
+var el=document.getElementById('bf-v');if(n<10){el.className='verdict v-grey';el.textContent='Paste at least 10 amounts to run the test.';return;}
+var t=mad<0.006?['v-safe','Close conformity with Benford\'s law.']:mad<0.012?['v-safe','Acceptable conformity.']:mad<0.015?['v-grey','Marginal conformity — worth a closer look.']:['v-risk','Nonconformity — investigate the digits that stand out.'];
+el.className='verdict '+t[0];el.textContent=t[1]+(n<300?' (Small sample: treat as indicative only.)':'');}
+var map={it:['it-inc','it-sal','it-age','it-ded'],gst:['g-amt','g-rate','g-mode','g-sup'],wc:['w-sales','w-cogs','w-inv','w-rec','w-old','w-cr','w-ms','w-mr'],be:['b-fc','b-p','b-v','b-t'],az:['a-m','a-wc','a-re','a-eb','a-eq','a-s','a-ta','a-tl'],bf:['bf-in']};
+var fn={it:it,gst:gst,wc:wc,be:be,az:az,bf:bf};
+Object.keys(map).forEach(function(k){map[k].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',fn[k]);e.addEventListener('change',fn[k]);});fn[k]();});
+})();
+</script>
+</body>
+</html>
